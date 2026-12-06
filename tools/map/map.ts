@@ -1,5 +1,7 @@
+import fs from "node:fs/promises";
 import path from "node:path";
-import sharp, { type Sharp } from "sharp";
+import type { Sharp } from "sharp";
+import sharp from "sharp";
 
 export interface Input {
 	sourcePath: string;
@@ -36,7 +38,7 @@ async function isSkipImage(image: Sharp): Promise<boolean> {
 async function exportChunks(
 	chunkDirectoryPath: string,
 	blockCount: BlockCount,
-	image: sharp.Sharp,
+	image: Sharp,
 ): Promise<Chunks> {
 	const result: Chunks = {};
 
@@ -61,6 +63,7 @@ async function exportChunks(
 				chunkDirectoryPath,
 				`${chunkIndex}_${x}_${y}.png`,
 			);
+			await fs.mkdir(path.dirname(chunkPath), { recursive: true });
 			await chunkImage.toFile(chunkPath);
 			result[chunkIndex] = chunkImage;
 		}

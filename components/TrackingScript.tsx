@@ -9,6 +9,7 @@ export const TrackingScript: FC = () => {
 	}
 
 	return (
+		// biome-ignore lint/correctness/useInlineScriptId: OK
 		<Script>
 			{`
   var _paq = window._paq = window._paq || [];

@@ -74,8 +74,6 @@ describe("getElement:Map", () => {
 			expect(() => getElement(input1, "b")).toThrow(
 				new OutOfRangeError("key = b"),
 			);
-		});
-		test("editable", () => {
 			expect(() => getElement(input2, "b")).toThrow(
 				new OutOfRangeError("key = b"),
 			);
